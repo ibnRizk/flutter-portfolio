@@ -392,7 +392,8 @@ function App() {
                 animate={{ opacity: 1, scale: 1 }}
                 transition={{ duration: 0.8, delay: 0.2 }}
               >
-                Flutter Developer @{" "}
+                Flutter Developer
+                {/* @{" "}
                 <a
                   href="https://tsh-dev.com/"
                   target="_blank"
@@ -400,7 +401,7 @@ function App() {
                   className=" font-bold text-primary hover:underline"
                 >
                   TSH Soft
-                </a>
+                </a> */}
               </motion.h4>
 
               <motion.p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto" variants={fadeInUp}>
