@@ -2,7 +2,7 @@ name: Deploy to GitHub Pages
 
 on:
   push:
-    branches: [ main ]   # غيّرها لو الفرع بتاعك مش main
+    branches: [ main ]
   workflow_dispatch:
 
 permissions:
@@ -20,21 +20,15 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      # 1) تثبيت Node
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+          cache: npm
 
-      # 2) تفعيل Corepack عشان يشتغل pnpm
-      - run: corepack enable
+      - run: npm ci --legacy-peer-deps
 
-      # 3) تثبيت الاعتمادات
-      - run: pnpm install --frozen-lockfile
+      - run: npm run build
 
-      # 4) بناء المشروع
-      - run: pnpm build
-
-      # 5) رفع ملفات build
       - uses: actions/upload-pages-artifact@v3
         with:
           path: ./dist

@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.vscode/
+*.log
+.DS_Store
+osama-portfolio-upload.zip
+bitklik-upload.zip
+pnpm-lock.yaml

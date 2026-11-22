@@ -39,31 +39,25 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
 }
 
 :root {
   --radius: 0.625rem;
-
-  /* Light theme */
   --background: oklch(0.98 0.01 240);
   --foreground: oklch(0.12 0.03 240);
   --card: oklch(0.96 0.02 240);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-
   --primary: oklch(0.55 0.15 240);
   --primary-foreground: oklch(0.98 0.01 240);
-
   --secondary: oklch(0.9 0.03 240);
   --secondary-foreground: var(--foreground);
-
   --muted: oklch(0.92 0.02 240);
   --muted-foreground: oklch(0.45 0.05 240);
-
   --accent: var(--secondary);
   --accent-foreground: var(--foreground);
-
   --destructive: oklch(0.65 0.25 27);
   --border: oklch(0.85 0.02 240);
   --input: var(--border);
@@ -71,26 +65,20 @@
 }
 
 .dark {
-  /* Dark theme */
   --background: oklch(0.1 0.05 240);
   --foreground: oklch(0.96 0.02 240);
   --card: oklch(0.14 0.05 240);
   --card-foreground: var(--foreground);
   --popover: var(--card);
   --popover-foreground: var(--foreground);
-
   --primary: oklch(0.65 0.15 240);
   --primary-foreground: var(--foreground);
-
   --secondary: oklch(0.18 0.05 240);
   --secondary-foreground: var(--foreground);
-
   --muted: oklch(0.18 0.05 240);
   --muted-foreground: oklch(0.7 0.05 240);
-
   --accent: var(--secondary);
   --accent-foreground: var(--foreground);
-
   --destructive: oklch(0.7 0.2 27);
   --border: oklch(0.25 0.05 240);
   --input: var(--border);
@@ -102,40 +90,49 @@
     @apply border-border outline-ring/50;
   }
 
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground antialiased;
+    font-family: var(--font-sans);
   }
 }
 
-/* Custom background for hero section */
 .hero-background {
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
   position: relative;
-  /* background-image: url('/src/assets/Gemini_Generated_Image_dkppbpdkppbpdkpp.png'); */
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 28%, color-mix(in oklch, var(--primary) 22%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--foreground) 4%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 
 .dark .hero-background {
-  background-image: url('/src/assets/dark-flutter-background.png');
+  background-image:
+    radial-gradient(ellipse 70% 55% at 50% 28%, color-mix(in oklch, var(--primary) 28%, transparent), transparent 70%),
+    linear-gradient(color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklch, var(--foreground) 5%, transparent) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
 }
 
-.hero-background>* {
+.hero-background > * {
   position: relative;
   z-index: 2;
 }
 
-/* Project image styling */
 .project-image {
   width: 100%;
   height: auto;
-  /* Auto-adjusts based on content */
   object-fit: cover;
   background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
   border-radius: 8px;
 }
 
-/* Custom scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -146,23 +143,22 @@
 
 ::-webkit-scrollbar-thumb {
   background: var(--primary);
+  border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
   background: color-mix(in oklch, var(--primary), black 20%);
 }
 
-/* Button hover effects */
 .btn-hover {
   transition: all 0.3s ease;
 }
 
 .btn-hover:hover {
   transform: translateY(-2px);
-  box-shadow: 0 10px 25px rgba(59, 130, 246, 0.3);
+  box-shadow: 0 10px 25px color-mix(in oklch, var(--primary) 35%, transparent);
 }
 
-/* Card hover effects */
 .card-hover {
   transition: all 0.3s ease;
 }
@@ -172,30 +168,8 @@
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
 }
 
-/* Media Queries for responsive design */
 @media (max-width: 768px) {
-
-  /* Adjustments for small screens (mobile) */
-  .hero-background {
-    background-size: contain;
-    /* Adjust for smaller screens */
-  }
-
-  .project-image {
-    height: auto;
-    /* Auto-height for smaller screens */
-  }
-
-  /* Additional adjustments for mobile */
   body {
     font-size: 14px;
-  }
-}
-
-@media (min-width: 769px) and (max-width: 1024px) {
-
-  /* Adjustments for medium screens (tablets) */
-  .hero-background {
-    background-size: cover;
   }
 }

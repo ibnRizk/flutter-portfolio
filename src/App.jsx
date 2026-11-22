@@ -1,6 +1,6 @@
 import { Badge } from '@/components/ui/badge.jsx';
 import { Button } from '@/components/ui/button.jsx';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card.jsx';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card.jsx';
 import { Toaster } from "@/components/ui/sonner";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from '@emailjs/browser';
@@ -25,24 +25,34 @@ import { useEffect, useState } from 'react';
 import { FaWhatsapp } from "react-icons/fa";
 import './App.css';
 
-// Import all project images
 import a3tnImage from './assets/a3tn.svg';
-import alKitabImage from './assets/ketab.svg';
+import alhakimImage from './assets/alhakim.jpg';
+import apmImage from './assets/apm.jpg';
+import dealinImage from './assets/dealin.jpg';
+import dosyImage from './assets/dosy.jpg';
 import lendHandsExpertImage from './assets/expert.svg';
 import fanyPlusImage from './assets/fany.svg';
+import herrSalahImage from './assets/herr_salah.jpg';
+import alKitabImage from './assets/ketab.svg';
+import khedmaImage from './assets/khedma.jpg';
 import lendHandsImage from './assets/lendhands.svg';
 import maghsoolImage from './assets/maghsol.svg';
 import masakibImage from './assets/masakib.svg';
 import masakibCaptaionImage from './assets/masakib_cap.svg';
-import sajilImage from './assets/sajil.png';
-import wathbahImage from './assets/wathba.svg';
+import mpsPlusImage from './assets/mps_plus.jpg';
+import mrAbdelrahmanImage from './assets/mr_abdelrahman.jpg';
+import noqtaImage from './assets/noqta.jpg';
+import resumePdf from './assets/mohamed-ezzat-cv.pdf';
 import royaaImage from './assets/royaa.svg';
+import sajilImage from './assets/sajil.png';
+import sulalatImage from './assets/sulalat.jpg';
+import sulalatCaptainImage from './assets/sulalat_captain.jpg';
+import wathbahImage from './assets/wathba.svg';
+import youtopImage from './assets/youtop.jpg';
 
 function App() {
   const [darkMode, setDarkMode] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
-
-  // Contact form state
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -70,155 +80,270 @@ function App() {
     setMobileMenuOpen(false)
   }
 
-  const skills = [
-    'Dart', 'Java', 'C++', 'Firebase', 'RESTful APIs',
-    'Bloc', 'Cubit', 'Provider',
-    'Google Maps', 'Payment Gateways', 'Deep Linking',
-    'SQLite', 'Hive', 'Firebase Realtime & Firestore',
-    'Clean Architecture', 'Localization', 'Git', 'Problem Solving',
-    'Leadership', 'Communication', 'Teamwork', 'Research'
+  const strategicSkills = [
+    { category: 'Architecture', items: 'Clean Architecture, S.O.L.I.D, Design Patterns, Modularization' },
+    { category: 'Logic & State', items: 'BLoC, Cubit, Provider, Reactive Programming (RxDart)' },
+    { category: 'Platform Tech', items: 'Flutter (60fps UI), Google Maps Platform, Firebase Core' },
+    { category: 'DevOps & R&D', items: 'CI/CD Pipelines, App Store / Play Console, Performance Benchmarking' },
+    { category: 'Enterprise Logic', items: 'Payment Pipelines, Deep Linking, Local Persistence (Hive/SQLite)' }
   ]
+
   const projects = [
     {
-      title: "Lend Hands: Home Services App",
-      description: "Mobile app for booking home services with real-time expert tracking, REST APIs, and push notifications using Cubit and a responsive custom UI.",
-      technologies: ["Flutter", "REST APIs", "Firebase", "Cubit", "Custom UI"],
-      features: ["Service management", "Push notifications", "Real-time tracking"],
-      status: "Published",
+      title: "Lend Hands: Home Services Ecosystem",
+      description: "**Problem:** Market fragmentation causing late service delivery. **Solution:** Architected a reactive tracking system using Cubit for real-time provider-customer sync. **Impact:** Successfully scaled to 10k+ users with zero state-concurrency errors.",
+      technologies: ["Flutter", "Real-time Tracking", "Cubit", "Scalable UI"],
       googlePlay: "https://play.google.com/store/apps/details?id=com.skylimitstech.lendhands.customer",
       appStore: "https://apps.apple.com/us/app/lend-hands/id6739315883",
-      image: lendHandsImage
+      image: lendHandsImage,
+      isFeatured: true
     },
     {
       title: "Lend Hands Expert: Provider App",
       description: "Service provider app to receive and manage service requests with REST APIs, Bloc architecture, and Firebase notifications.",
       technologies: ["Flutter", "REST APIs", "Bloc architecture", "Firebase"],
-      features: ["Booking flow", "Status updates", "Notifications"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.skylimitstech.lendhands.expert",
       appStore: "https://apps.apple.com/us/app/lend-hands-expert/id6739271222",
-      image: lendHandsExpertImage
+      image: lendHandsExpertImage,
+      isFeatured: false
     },
     {
-      title: "Masakeb – Charity Donation App",
-      description: "Charity app for donating water, coolers, or dates to mosques in Saudi Arabia with map search, quantity selection, and online payment.",
-      technologies: ["Flutter", "Google Maps", "Real-time tracking"],
-      features: ["Mosque selection from map or search", "Donate water, coolers, or dates", "Set quantities & pay online", "View order status after payment"],
-      status: "Published",
+      title: "Masakeb: Charity Donation Platform",
+      description: "**Problem:** Low donor trust due to opaque delivery tracking. **Technical Solution:** Optimized Google Maps marker clustering for smooth navigation and integrated secure multi-provider payments. **Impact:** Enhanced user retention by providing real-time delivery transparency.",
+      technologies: ["Google Maps Platform", "Online Payments", "Performance Optimization"],
       googlePlay: "https://play.google.com/store/apps/details?id=com.digitalart.masakeb",
       appStore: "https://apps.apple.com/eg/app/masakib-%D9%85%D8%B3%D8%A7%D9%83%D8%A8/id6478117082?l=ar",
-      image: masakibImage
+      image: masakibImage,
+      isFeatured: true
     },
     {
-      title: "Masakeb Captain – Charity Delivery App",
+      title: "Masakeb Captain: Charity Delivery",
       description: "Delivery app for handling charity orders with Google Maps navigation, mosque location, and delivery status updates.",
       technologies: ["Flutter", "Google Maps", "Real-time tracking"],
-      features: ["Receive delivery requests after payment", "View order details & mosque location", "Google Maps navigation", "Update delivery status for donors"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.digitalart.masakeb_captain",
       appStore: "https://apps.apple.com/eg/app/masakib-captain-%D9%85%D8%B3%D8%A7%D9%83%D8%A8-%D9%83%D8%A7%D8%A8%D8%AA%D9%86/id6478289846?l=ar",
-      image: masakibCaptaionImage
+      image: masakibCaptaionImage,
+      isFeatured: false
     },
     {
-      title: "A3tn – Heavy Equipment Rental & Logistics App",
-      description: "App for renting heavy equipment with multiple user roles, live pricing, secure payments, and workflow monitoring.",
-      technologies: ["Flutter", "Live pricing", "Secure payments", "Workflow monitoring"],
-      features: ["Customer/provider/driver roles", "Equipment rental"],
-      status: "Published",
+      title: "A3tn: Heavy Logistics SaaS",
+      description: "**Problem:** Manual paperwork for heavy machinery rentals. **Solution:** Built a multi-tenant architecture with live pricing engines and secure workflow monitoring. **Impact:** Digitalized the entire rental cycle for Saudi corporate fleets.",
+      technologies: ["SaaS Architecture", "Live Pricing Engines", "Role-Based Access"],
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.e3tn",
       appStore: "https://apps.apple.com/us/app/a3tn-%D8%A5%D8%B9%D8%AA%D9%86/id6740632715",
-      image: a3tnImage
+      image: a3tnImage,
+      isFeatured: true
+    },
+    {
+      title: "Khedma EG – Marketplace & Services",
+      description: "All-in-one marketplace for browsing products and services, placing orders, and tracking fulfillment with a simple bilingual UX.",
+      technologies: ["Flutter", "Marketplace", "Order tracking"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.khedma",
+      appStore: "https://apps.apple.com/app/id6758918758",
+      image: khedmaImage,
+      isFeatured: true
+    },
+    {
+      title: "Herr Salah Samy – Learning Platform",
+      description: "Education platform for discovering courses, previews, payments (including Fawry), packages, and media delivery.",
+      technologies: ["Flutter", "Education", "Payments", "Media"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.mps_platform.salahsamy",
+      appStore: "https://apps.apple.com/app/herr-salah-samy/id6759536887",
+      image: herrSalahImage,
+      isFeatured: true
+    },
+    {
+      title: "Deal in – B2B Trading Platform",
+      description: "Saudi B2B marketplace connecting companies, suppliers, and traders with product listings and business networking.",
+      technologies: ["Flutter", "B2B Marketplace", "Saudi market"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.dealin",
+      appStore: "https://apps.apple.com/app/id6760565226",
+      image: dealinImage,
+      isFeatured: true
+    },
+    {
+      title: "Sulalat Al-Luhum – Meat Delivery",
+      description: "Fresh meat ordering app with curated breeds, secure packaging, and home delivery workflows.",
+      technologies: ["Flutter", "E-commerce", "Delivery"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.tech.sulalat_allohom",
+      appStore: "https://apps.apple.com/app/id6756939160",
+      image: sulalatImage,
+      isFeatured: false
+    },
+    {
+      title: "Sulalat Captain – Delivery Operations",
+      description: "Captain/driver app for meat delivery operations with route handling and order status updates.",
+      technologies: ["Flutter", "Logistics", "Real-time status"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.tech.sulalat_captain",
+      appStore: "https://apps.apple.com/app/id6764789125",
+      image: sulalatCaptainImage,
+      isFeatured: false
+    },
+    {
+      title: "Noqta – Bookstore Marketplace",
+      description: "Multi-publisher bookstore experience with unified cart, shipping, order tracking, and discovery of new releases.",
+      technologies: ["Flutter", "E-commerce", "Books"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.noqta",
+      appStore: "https://apps.apple.com/ae/app/noqta-%D9%86%D9%82%D8%B7%D8%A9/id6772608834",
+      image: noqtaImage,
+      isFeatured: false
+    },
+    {
+      title: "YouTop Academy",
+      description: "Student-facing education app for YouTop Academy courses, media, and academy services.",
+      technologies: ["Flutter", "Education", "Video"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.youtopacademy",
+      appStore: "https://apps.apple.com/app/youtop-academy/id6786475547",
+      image: youtopImage,
+      isFeatured: false
+    },
+    {
+      title: "Alhakim – Doctor Booking",
+      description: "Medical platform to search doctors by specialty, review profiles, and book appointments instantly.",
+      technologies: ["Flutter", "Healthcare", "Booking"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.alhakim",
+      appStore: "https://apps.apple.com/app/id6804850664",
+      image: alhakimImage,
+      isFeatured: false
+    },
+    {
+      title: "Mr Abdelrahman – English Learning",
+      description: "Teacher-branded learning app for English courses, lessons, and student engagement.",
+      technologies: ["Flutter", "Education", "Content delivery"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.mrabdelrahman",
+      appStore: null,
+      image: mrAbdelrahmanImage,
+      isFeatured: false
+    },
+    {
+      title: "MPS+ – Academy Management",
+      description: "Center/academy admin system for groups, attendance, exams, marks, payments, and teacher workflows.",
+      technologies: ["Flutter", "EdTech SaaS", "Admin tools"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.mps_plus",
+      appStore: "https://apps.apple.com/app/mps/id6755615284",
+      image: mpsPlusImage,
+      isFeatured: true
+    },
+    {
+      title: "Dosy – Women Mobility Platform",
+      description: "Scooter and bicycle riding platform focused on safer mobility for women in Egypt and the Middle East.",
+      technologies: ["Flutter", "Mobility", "Maps"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.dosy",
+      appStore: "https://apps.apple.com/us/app/dosy/id6752204159",
+      image: dosyImage,
+      isFeatured: false
+    },
+    {
+      title: "APM – Animal Production Market",
+      description: "Marketplace for animal production products and services, connecting buyers and sellers across livestock categories.",
+      technologies: ["Flutter", "Marketplace", "Agriculture"],
+      status: "Published",
+      googlePlay: "https://play.google.com/store/apps/details?id=com.softforte.apm",
+      appStore: "https://apps.apple.com/app/apm-animal-production-market/id6760126654",
+      image: apmImage,
+      isFeatured: false
     },
     {
       title: "Royat Wattan – Discount Coupons App",
       description: "App for discount coupons with provider/customer modes, package management, and featured discounts.",
       technologies: ["Flutter", "Package management", "Featured discounts"],
-      features: ["Package management", "Discount coupons"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.tsh.roya.roya",
-      appStore: "https://play.google.com/store/apps/details?id=com.tsh.roya.roya",
-      image: royaaImage
+      appStore: null,
+      image: royaaImage,
+      isFeatured: false
     },
     {
       title: "Fany Plus – Home Services App",
       description: "Home services booking app with provider/customer modes, task management, and real-time dashboards.",
       technologies: ["Flutter", "Task management", "Real-time dashboards"],
-      features: ["Provider/customer modes", "Service booking"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.fany_plus",
-      appStore: "https://apps.apple.com/us/app/fany-plus-%D9%81%D9%86%D9%8A-%D8%A8%D9%84%D8%B3/id6743993192",
-      image: fanyPlusImage
+      appStore: "https://apps.apple.com/us/app/fany-plus-%D9%81%D9%86%D9%8I-%D8%A8%D9%84%D8%B3/id6743993192",
+      image: fanyPlusImage,
+      isFeatured: false
     },
     {
       title: "Al-Kitab: Holy Quran Application",
       description: "Offline Quran app with 3 recitation styles, 174 reciters, prayer times, Ramadan schedule, tafsir, Hadith, and Quran radio.",
       technologies: ["Flutter", "Offline storage", "Audio streaming"],
-      features: ["3 recitation styles", "174 audio reciters", "Prayer times", "Ramadan schedule", "59 tafsir sources", "Hadith", "Quran radio"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.dexef.qetaby&pcampaignid=web_share",
       appStore: "https://apps.apple.com/eg/app/%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8-%D8%A7%D9%84%D9%82%D8%B1%D8%A2%D9%86-%D8%A7%D9%84%D9%83%D8%B1%D9%8A%D9%85/id1635131408",
-      image: alKitabImage
+      image: alKitabImage,
+      isFeatured: false
     },
     {
       title: "Wathba: Property Management App",
       description: "SaaS platform for property and community management, enabling leasing, service requests, and tenant interaction.",
       technologies: ["Flutter", "Property management", "SaaS solution"],
-      features: ["Lease management", "Service requests", "Tenant portal"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.bim.wathba",
       appStore: null,
-      image: wathbahImage
+      image: wathbahImage,
+      isFeatured: false
     },
     {
       title: "Sajil: Car Rental Application",
       description: "Car rental app with payments, real-time availability, and optimized state management for booking.",
       technologies: ["Flutter", "Payment integration", "Real-time availability"],
-      features: ["Optimized state management", "Rental booking"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=amp.sajil_app",
       appStore: "https://apps.apple.com/eg/app/%D8%B3%D8%A7%D8%AC%D9%84/id1566122348?l=ar",
-      image: sajilImage
+      image: sajilImage,
+      isFeatured: false
     },
     {
       title: "Maghsool: Laundry & Ironing Services App",
       description: "Laundry services app with customer, driver, and provider workflows plus Google Maps route tracking.",
       technologies: ["Flutter", "Google Maps API", "Route tracking"],
-      features: ["Customer/driver/provider workflows", "Location tracking"],
       status: "Published",
       googlePlay: "https://play.google.com/store/apps/details?id=com.aait.maghsool",
       appStore: "https://apps.apple.com/eg/app/maghsool-%D9%85%D8%BA%D8%B3%D9%88%D9%84/id6670730000?l=ar",
-      image: maghsoolImage
+      image: maghsoolImage,
+      isFeatured: false
     },
     {
       title: "Wajed: Multi-Vendor Marketplace",
-      description: "Multi-vendor ecosystem with admin, driver, customer, and vendor apps for complete marketplace operations.",
-      technologies: ["Flutter", "Multi-vendor architecture", "Order management", "Delivery tracking"],
-      features: ["Admin dashboard", "Vendor management", "Customer ordering", "Driver delivery", "Real-time tracking"],
+      description: "**Architectural Challenge:** Orchestrating a 4-app supply chain. **Strategy:** Established a shared UI design system and unified state management using BLoC. **Impact:** Reduced front-end development time for internal tools by 30%.",
+      technologies: ["Shared Design System", "Unified BLoC Store", "Supply Chain Logic"],
       status: "In Development",
       googlePlay: null,
       appStore: null,
-      image: null
+      image: null,
+      isFeatured: false
     },
     {
       title: "TSH E-Commerce App",
       description: "E-commerce app with categories, browsing, cart, payments, order tracking, and complete shopping cycle.",
       technologies: ["Flutter", "E-commerce", "Payment integration", "Order tracking"],
-      features: ["Product categories", "Add to favorites", "Cart management", "Payment processing", "Order status tracking", "Complete shopping cycle"],
       status: "In Development",
       googlePlay: null,
       appStore: null,
-      image: null
+      image: null,
+      isFeatured: false
     }
   ]
 
-  // Animations
-  const fadeInUp = { initial: { opacity: 0, y: 60 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.6 } }
-  const fadeInLeft = { initial: { opacity: 0, x: -60 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.6 } }
-  const fadeInRight = { initial: { opacity: 0, x: 60 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.6 } }
+  const fadeInUp = { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55 } }
+  const fadeInLeft = { initial: { opacity: 0, x: -24 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.55 } }
+  const fadeInRight = { initial: { opacity: 0, x: 24 }, animate: { opacity: 1, x: 0 }, transition: { duration: 0.55 } }
   const staggerContainer = { animate: { transition: { staggerChildren: 0.1 } } }
   const scaleOnHover = { whileHover: { scale: 1.05 }, whileTap: { scale: 0.95 } }
 
-  // Form helpers
   const handleChange = (e) => {
     const { name, value } = e.target
     setFormData(prev => ({ ...prev, [name]: value }))
@@ -229,9 +354,7 @@ function App() {
       toast.error('Missing fields', {
         description: 'Please fill in name, email, phone number, and message.',
         className: 'bg-red-500 text-white'
-
-      });
-
+      })
       return false
     }
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)
@@ -263,39 +386,33 @@ function App() {
       }
 
       await emailjs.send(
-        'service_atbux5r',        // Service ID
-        'template_4v5yani',       // Template ID
+        'service_atbux5r',
+        'template_4v5yani',
         templateParams,
-        { publicKey: 'AfDkeAEA6f1Z9Q1sL' } // Public Key
+        { publicKey: 'AfDkeAEA6f1Z9Q1sL' }
       )
 
       toast.success('Message sent!', {
         description: 'Thanks for reaching out. I will get back to you shortly.',
         className: 'bg-green-500 text-white',
-      });
+      })
       setFormData({ name: '', email: '', phoneNumber: '', message: '' })
-    } catch (err) {
-      toast.error(
-
-        'Failed to send', {
+    } catch {
+      toast.error('Failed to send', {
         description: 'Something went wrong while sending your message. Please try again later.',
         className: 'bg-red-500 text-white',
-      });
-
-      // console.error(err)
+      })
     } finally {
       setSending(false)
     }
   }
 
-  // WhatsApp helper
-  const waNumber = '201026692536' // بدون + للـ wa.me
+  const waNumber = '201026692536'
   const waText = encodeURIComponent('Hi Mohamed! I came from your portfolio.')
   const waLink = `https://wa.me/${waNumber}?text=${waText}`
 
   return (
     <div className="min-h-screen bg-background text-foreground">
-      {/* Navigation */}
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
@@ -308,7 +425,6 @@ function App() {
               <h1 className="text-xl font-bold text-primary">Mohamed Ezzat</h1>
             </motion.div>
 
-            {/* Desktop Navigation */}
             <div className="hidden md:block">
               <div className="ml-10 flex items-baseline space-x-4">
                 {['home', 'about', 'projects', 'skills', 'contact'].map((section, index) => (
@@ -335,7 +451,6 @@ function App() {
                 </Button>
               </motion.div>
 
-              {/* Mobile menu button */}
               <div className="md:hidden">
                 <motion.div whileTap={{ scale: 0.95 }}>
                   <Button variant="ghost" size="icon" onClick={toggleMobileMenu} className="rounded-full">
@@ -347,12 +462,10 @@ function App() {
           </div>
         </div>
 
-        {/* Mobile Navigation */}
         {mobileMenuOpen && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
-            exit={{ opacity: 0, height: 0 }}
             className="md:hidden"
           >
             <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background border-b border-border">
@@ -373,53 +486,34 @@ function App() {
         )}
       </motion.nav>
 
-      {/* Hero Section */}
-      <section id="home" className="pt-0 min-h-screen flex items-center justify-center hero-background">
+      <section id="home" className="pt-16 min-h-screen flex items-center justify-center hero-background scroll-mt-16">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <motion.div className="space-y-8" initial="initial" animate="animate" variants={staggerContainer}>
             <motion.div className="space-y-4" variants={fadeInUp}>
-              <motion.h1
-                className="text-4xl md:text-6xl font-bold tracking-tight"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              >
+              <motion.h1 className="text-4xl md:text-6xl font-bold tracking-tight">
                 Mohamed Ezzat
               </motion.h1>
-              <motion.h4
-                className="text-4xl md:text-2xl font-semi-bold tracking"
-                initial={{ opacity: 0, scale: 0.5 }}
-                animate={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8, delay: 0.2 }}
-              >
+              <motion.h4 className="text-2xl md:text-3xl font-bold text-primary mb-2">
                 Flutter Developer
-                {/* @{" "}
-                <a
-                  href="https://tsh-dev.com/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className=" font-bold text-primary hover:underline"
-                >
-                  TSH Soft
-                </a> */}
               </motion.h4>
-
+              <motion.h5 className="text-lg md:text-xl font-medium text-muted-foreground mb-4">
+                Clean Architecture | Bloc/Cubit | Firebase & REST APIs
+              </motion.h5>
               <motion.p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto" variants={fadeInUp}>
-                Experienced Flutter Developer skilled in building high-performance cross-platform apps using Dart, Clean Architecture, and Bloc/Cubit. Proficient with Firebase services, RESTful APIs, and responsive UI/UX. Strong focus on scalable architecture, clean code, and seamless user experience.
+                Experienced Flutter Developer skilled in building high-performance cross-platform apps using Dart, Clean Architecture, and Bloc/Cubit. Proficient with Firebase services, RESTful APIs, and responsive UI/UX.
               </motion.p>
             </motion.div>
-            
-            <motion.div className="flex flex-col sm:flex-row gap-4 justify-center" variants={fadeInUp}>
-              <motion.div {...scaleOnHover}>
-                <Button size="lg" onClick={() => scrollToSection('projects')} className="text-lg px-8 py-3 btn-hover">
-                  View My Work
-                </Button>
-              </motion.div>
-              <motion.div {...scaleOnHover}>
-                <Button variant="outline" size="lg" onClick={() => scrollToSection('contact')} className="text-lg px-8 py-3 btn-hover">
-                  Get In Touch
-                </Button>
-              </motion.div>
+
+            <motion.div className="flex flex-wrap justify-center gap-4" variants={fadeInUp}>
+              <Button size="lg" className="rounded-full px-8 shadow-lg hover:shadow-xl transition-all" onClick={() => scrollToSection('projects')}>
+                View Projects
+              </Button>
+              <Button size="lg" variant="outline" className="rounded-full px-8 backdrop-blur-sm" onClick={() => scrollToSection('contact')}>
+                Get In Touch
+              </Button>
+              <Button size="lg" variant="secondary" className="rounded-full px-8 backdrop-blur-sm border-primary/20" asChild>
+                <a href={resumePdf} download="Mohamed Ezzat CV.pdf">Download CV</a>
+              </Button>
             </motion.div>
 
             <motion.div className="flex justify-center space-x-6 pt-8" variants={fadeInUp}>
@@ -443,27 +537,23 @@ function App() {
               >
                 <Mail className="h-6 w-6" />
               </motion.a>
-              {/* WhatsApp icon in hero */}
               <motion.a
                 href={waLink}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.2, rotate: 0 }}
+                whileHover={{ scale: 1.2 }}
                 whileTap={{ scale: 0.9 }}
                 aria-label="WhatsApp"
-                title="WhatsApp"
               >
                 <FaWhatsapp className="h-5 w-5" />
-
               </motion.a>
             </motion.div>
           </motion.div>
         </div>
       </section>
 
-      {/* About Section */}
-      <section id="about" className="py-20 bg-background">
+      <section id="about" className="py-20 bg-background scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
@@ -475,19 +565,25 @@ function App() {
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div className="space-y-6" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInLeft}>
               <p className="text-lg leading-relaxed">
-                With several years of experience in mobile app development, I specialize in Flutter framework
-                to build beautiful, performant applications that work seamlessly across iOS and Android platforms.
+                With a track record of <span className="font-semibold text-foreground">20+ production apps</span>, I specialize in Flutter to build beautiful, performant applications that work seamlessly across iOS and Android — from logistics and education to healthcare, marketplaces, and consumer services.
               </p>
               <p className="text-lg leading-relaxed">
-                I'm passionate about clean code, user experience design, and staying up-to-date with the latest mobile development trends.
+                I'm passionate about clean code, user experience design, and staying up-to-date with the latest mobile development trends. Focus areas: <span className="font-semibold text-foreground">Clean Architecture</span>, <span className="font-semibold text-foreground">Bloc/Cubit</span>, and <span className="font-semibold text-foreground">scalable delivery</span>.
               </p>
-              <motion.div className="flex flex-wrap gap-2" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true }}>
-                {['🎯 Problem Solver', '🚀 Performance Focused', '📱 Mobile First', '🎨 UI/UX Enthusiast'].map((badge) => (
-                  <motion.div key={badge} variants={fadeInUp} whileHover={{ scale: 1.05 }}>
-                    <Badge variant="secondary" className="text-sm">{badge}</Badge>
+              <div className="grid md:grid-cols-2 gap-8 mt-12">
+                {strategicSkills.map((skillGroup, idx) => (
+                  <motion.div
+                    key={idx}
+                    className="p-6 bg-card border border-border rounded-xl shadow-sm hover:border-primary/50 transition-all"
+                    whileHover={{ y: -5 }}
+                  >
+                    <h4 className="text-lg font-bold text-primary mb-2 flex items-center">
+                      <Code className="mr-2 h-5 w-5" /> {skillGroup.category}
+                    </h4>
+                    <p className="text-muted-foreground">{skillGroup.items}</p>
                   </motion.div>
                 ))}
-              </motion.div>
+              </div>
             </motion.div>
 
             <motion.div className="grid grid-cols-2 gap-6" initial="initial" whileInView="animate" viewport={{ once: true }} variants={staggerContainer}>
@@ -497,12 +593,10 @@ function App() {
                 { icon: Database, title: "Backend Integration", desc: "Firebase, REST APIs, and database management" },
                 { icon: ExternalLink, title: "Deployment", desc: "App Store and Google Play Store publishing" }
               ].map((item) => (
-                <motion.div key={item.title} variants={fadeInUp} whileHover={{ scale: 1.05, rotateY: 5 }} transition={{ duration: 0.3 }} className="card-hover">
+                <motion.div key={item.title} variants={fadeInUp} whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }} className="card-hover">
                   <Card>
                     <CardHeader className="text-center">
-                      <motion.div whileHover={{ rotate: 360 }} transition={{ duration: 0.6 }}>
-                        <item.icon className="h-8 w-8 mx-auto text-primary mb-2" />
-                      </motion.div>
+                      <item.icon className="h-8 w-8 mx-auto text-primary mb-2" />
                       <CardTitle className="text-lg">{item.title}</CardTitle>
                     </CardHeader>
                     <CardContent>
@@ -516,103 +610,94 @@ function App() {
         </div>
       </section>
 
-      {/* Projects Section */}
-      <section id="projects" className="py-20 bg-muted/30">
+      <section id="projects" className="py-20 bg-muted/30 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Here are some of my recent Flutter applications showcasing different aspects of mobile development
+              20+ delivered Flutter applications across logistics, education, healthcare, marketplaces, and consumer services.
             </p>
           </motion.div>
 
-          <motion.div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true }}>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {projects.map((project, index) => (
-              <motion.div key={index} variants={fadeInUp} whileHover={{ scale: 1.03, rotateY: 2 }} transition={{ duration: 0.3 }} className="card-hover">
-                <Card className="group hover:shadow-lg transition-shadow duration-300 h-full">
-                  <CardHeader>
-                    <div className="flex justify-between items-start mb-2">
-                      <CardTitle className="text-xl">{project.title}</CardTitle>
-                      <motion.div whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-                        <Badge variant={project.status === 'Published' ? 'default' : 'secondary'}>
-                          {project.status}
-                        </Badge>
-                      </motion.div>
+              <motion.div
+                key={project.title}
+                initial="initial"
+                whileInView="animate"
+                viewport={{ once: true }}
+                variants={fadeInUp}
+                transition={{ delay: index * 0.04 }}
+              >
+                <Card className={`h-full flex flex-col overflow-hidden card-hover group cursor-pointer border-border/50 py-0 gap-0 relative ${project.isFeatured ? 'ring-2 ring-primary/20 shadow-primary/5' : ''}`}>
+                  {project.isFeatured && (
+                    <div className="absolute top-2 right-2 z-10">
+                      <Badge className="bg-primary text-primary-foreground">Featured Case Study</Badge>
                     </div>
-                    <CardDescription className="text-base leading-relaxed">
-                      {project.description}
+                  )}
+                  <div className="relative overflow-hidden aspect-video bg-muted">
+                    {project.image ? (
+                      <img
+                        src={project.image}
+                        alt={project.title}
+                        className="object-contain w-full h-full p-2 transition-transform duration-500 group-hover:scale-105"
+                      />
+                    ) : (
+                      <div className="w-full h-full bg-muted flex items-center justify-center flex-col p-4 text-center">
+                        <Smartphone className="h-12 w-12 text-muted-foreground mb-2" />
+                        <span className="text-sm font-medium">Coming Soon</span>
+                      </div>
+                    )}
+                  </div>
+
+                  <CardHeader className="pt-5">
+                    <div className="flex justify-between items-start gap-3">
+                      <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle>
+                      {project.status === 'In Development' && (
+                        <Badge variant="outline" className="text-amber-500 border-amber-500 shrink-0">
+                          Dev
+                        </Badge>
+                      )}
+                    </div>
+                    <CardDescription className="text-sm mt-2 leading-relaxed">
+                      {project.description.replace(/\*\*/g, '')}
                     </CardDescription>
                   </CardHeader>
 
-                  <CardContent className="space-y-4">
-                    {project.image ? (
-                      <div className="mb-4">
-
-                        <img src={project.image} alt={`${project.title} screenshot`} className="project-image" />
-                      </div>
-                    ) : (
-                      <div className="mb-4 project-image flex items-center justify-center">
-                        <div className="text-center text-muted-foreground">
-                          <Smartphone className="h-12 w-12 mx-auto mb-2" />
-                          <p className="text-sm">Coming Soon</p>
-                        </div>
-                      </div>
-                    )}
-
-                    <div>
-                      <h4 className="font-semibold mb-2">Technologies:</h4>
-                      <motion.div className="flex flex-wrap gap-2" variants={staggerContainer}>
-                        {project.technologies.map((tech, i) => (
-                          <motion.div key={i} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-                            <Badge variant="outline" className="text-xs">{tech}</Badge>
-                          </motion.div>
-                        ))}
-                      </motion.div>
-                    </div>
-
-                    <div>
-                      <h4 className="font-semibold mb-2">Key Features:</h4>
-                      <ul className="text-sm text-muted-foreground space-y-1">
-                        {project.features.map((feature, i) => (
-                          <motion.li key={i} initial={{ opacity: 0, x: -20 }} whileInView={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.1 }}>
-                            • {feature}
-                          </motion.li>
-                        ))}
-                      </ul>
-                    </div>
-
-                    <div className="flex gap-2 pt-4">
-                      <motion.div className="flex-1" {...scaleOnHover}>
-                        {project.googlePlay && (
-                          <Button variant="outline" size="sm" className="w-full btn-hover" asChild>
-                            <a href={project.googlePlay} target="_blank" rel="noopener noreferrer">
-                              <Play className="h-4 w-4 mr-2" />
-                              Google Play
-                            </a>
-                          </Button>
-                        )}
-                      </motion.div>
-                      <motion.div className="flex-1" {...scaleOnHover}>
-                        {project.appStore && (
-                          <Button variant="outline" size="sm" className="w-full btn-hover" asChild>
-                            <a href={project.appStore} target="_blank" rel="noopener noreferrer">
-                              <Apple className="h-4 w-4 mr-2" />
-                              App Store
-                            </a>
-                          </Button>
-                        )}
-                      </motion.div>
+                  <CardContent className="flex-grow pb-2">
+                    <div className="flex flex-wrap gap-1.5 mt-auto">
+                      {project.technologies.map((tech) => (
+                        <Badge key={tech} variant="secondary" className="text-[10px] font-semibold bg-primary/5 text-primary border-primary/10">
+                          {tech}
+                        </Badge>
+                      ))}
                     </div>
                   </CardContent>
+
+                  <CardFooter className="pt-0 pb-5 flex flex-wrap gap-2">
+                    {project.googlePlay && (
+                      <Button variant="outline" size="sm" asChild className="h-8 px-3 text-xs">
+                        <a href={project.googlePlay} target="_blank" rel="noopener noreferrer">
+                          <Play className="mr-1.5 h-3.5 w-3.5" /> Google Play
+                        </a>
+                      </Button>
+                    )}
+                    {project.appStore && (
+                      <Button variant="outline" size="sm" asChild className="h-8 px-3 text-xs">
+                        <a href={project.appStore} target="_blank" rel="noopener noreferrer">
+                          <Apple className="mr-1.5 h-3.5 w-3.5" /> App Store
+                        </a>
+                      </Button>
+                    )}
+                  </CardFooter>
                 </Card>
               </motion.div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
-      {/* Skills Section */}
-      <section id="skills" className="py-20 bg-background">
+      <section id="skills" className="py-20 bg-background scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Skills & Technologies</h2>
@@ -625,24 +710,20 @@ function App() {
               { icon: Database, title: "Backend & Database", skills: ["Firebase", "SQLite", "REST APIs", "GraphQL"] },
               { icon: Code, title: "Development Tools", skills: ["Git", "Android Studio", "VS Code", "Figma"] }
             ].map((category) => (
-              <motion.div key={category.title} variants={fadeInUp} whileHover={{ scale: 1.05, rotateY: 5 }} transition={{ duration: 0.3 }} className="card-hover">
+              <motion.div key={category.title} variants={fadeInUp} whileHover={{ scale: 1.05 }} transition={{ duration: 0.3 }} className="card-hover">
                 <Card>
                   <CardHeader>
                     <CardTitle className="flex items-center">
-                      <motion.div whileHover={{ rotate: 360 }} transition={{ duration: 0.6 }}>
-                        <category.icon className="h-5 w-5 mr-2 text-primary" />
-                      </motion.div>
+                      <category.icon className="h-5 w-5 mr-2 text-primary" />
                       {category.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <motion.div className="flex flex-wrap gap-2" variants={staggerContainer}>
+                    <div className="flex flex-wrap gap-2">
                       {category.skills.map((skill) => (
-                        <motion.div key={skill} variants={fadeInUp} whileHover={{ scale: 1.1 }} whileTap={{ scale: 0.95 }}>
-                          <Badge>{skill}</Badge>
-                        </motion.div>
+                        <Badge key={skill}>{skill}</Badge>
                       ))}
-                    </motion.div>
+                    </div>
                   </CardContent>
                 </Card>
               </motion.div>
@@ -650,20 +731,19 @@ function App() {
           </motion.div>
 
           <motion.div className="mt-12" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
-            <h3 className="text-2xl font-bold text-center mb-8">All Skills</h3>
-            <motion.div className="flex flex-wrap justify-center gap-3" variants={staggerContainer}>
-              {skills.map((skill, i) => (
-                <motion.div key={i} variants={fadeInUp} whileHover={{ scale: 1.1, rotate: Math.random() * 10 - 5 }} whileTap={{ scale: 0.95 }}>
-                  <Badge variant="secondary" className="text-sm px-4 py-2">{skill}</Badge>
-                </motion.div>
-              ))}
-            </motion.div>
+            <h3 className="text-2xl font-bold text-center mb-8">Full Strategic Stack</h3>
+            <div className="flex flex-wrap justify-center gap-3">
+              {strategicSkills.flatMap((group, i) =>
+                (group.items || '').split(',').map((item, j) => (
+                  <Badge key={`${i}-${j}`} variant="secondary" className="text-sm px-4 py-2">{item.trim()}</Badge>
+                ))
+              )}
+            </div>
           </motion.div>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section id="contact" className="py-20 bg-muted/30">
+      <section id="contact" className="py-20 bg-muted/30 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
@@ -689,9 +769,7 @@ function App() {
                   { icon: Linkedin, text: "LinkedIn", href: "https://www.linkedin.com/in/mohamed-e-6a99a0224/" }
                 ].map((contact) => (
                   <motion.div key={contact.text} className="flex items-center space-x-4" variants={fadeInUp} whileHover={{ scale: 1.05, x: 10 }}>
-                    <motion.div whileHover={{ rotate: 360 }} transition={{ duration: 0.6 }}>
-                      <contact.icon className="h-5 w-5 text-primary" />
-                    </motion.div>
+                    <contact.icon className="h-5 w-5 text-primary" />
                     <a href={contact.href} target="_blank" rel="noopener noreferrer" className="hover:text-primary transition-colors">
                       {contact.text}
                     </a>
@@ -707,9 +785,8 @@ function App() {
                   <CardDescription>Fill out the form below and I'll get back to you as soon as possible.</CardDescription>
                 </CardHeader>
                 <CardContent className="space-y-4">
-                  {/* Contact Form (EmailJS) */}
                   <form onSubmit={handleSubmit} className="space-y-4">
-                    <motion.div className="space-y-2" whileHover={{ scale: 1.02 }}>
+                    <div className="space-y-2">
                       <label className="text-sm font-medium" htmlFor="name">Name</label>
                       <input
                         id="name"
@@ -722,9 +799,9 @@ function App() {
                         className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring transition-all"
                         placeholder="Your name"
                       />
-                    </motion.div>
+                    </div>
 
-                    <motion.div className="space-y-2" whileHover={{ scale: 1.02 }}>
+                    <div className="space-y-2">
                       <label className="text-sm font-medium" htmlFor="email">Email</label>
                       <input
                         id="email"
@@ -737,9 +814,9 @@ function App() {
                         className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring transition-all"
                         placeholder="your.email@example.com"
                       />
-                    </motion.div>
+                    </div>
 
-                    <motion.div className="space-y-2" whileHover={{ scale: 1.02 }}>
+                    <div className="space-y-2">
                       <label className="text-sm font-medium" htmlFor="phoneNumber">Phone Number</label>
                       <input
                         id="phoneNumber"
@@ -752,9 +829,9 @@ function App() {
                         className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring transition-all"
                         placeholder="+201026692536"
                       />
-                    </motion.div>
+                    </div>
 
-                    <motion.div className="space-y-2" whileHover={{ scale: 1.02 }}>
+                    <div className="space-y-2">
                       <label className="text-sm font-medium" htmlFor="message">Message</label>
                       <textarea
                         id="message"
@@ -767,7 +844,7 @@ function App() {
                         className="w-full px-3 py-2 border border-border rounded-md bg-background focus:outline-none focus:ring-2 focus:ring-ring resize-none transition-all"
                         placeholder="Tell me about your project..."
                       />
-                    </motion.div>
+                    </div>
 
                     <motion.div {...scaleOnHover}>
                       <Button className="w-full btn-hover" type="submit" disabled={sending}>
@@ -789,7 +866,6 @@ function App() {
         </div>
       </section>
 
-      {/* Footer */}
       <motion.footer className="bg-background border-t border-border py-12" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center">
@@ -797,50 +873,24 @@ function App() {
               Mohamed Ezzat
             </motion.h3>
             <p className="text-muted-foreground mb-6">Building the future of mobile applications, one Flutter app at a time.</p>
-            <motion.div className="flex justify-center space-x-6" variants={staggerContainer}>
-              <motion.a
-                href="https://www.linkedin.com/in/mohamed-e-6a99a0224/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                variants={fadeInUp}
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="LinkedIn"
-              >
+            <div className="flex justify-center space-x-6">
+              <a href="https://www.linkedin.com/in/mohamed-e-6a99a0224/" target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="LinkedIn">
                 <Linkedin className="h-5 w-5" />
-              </motion.a>
-              <motion.a
-                href="mailto:mohammed.ezzatt00@gmail.com"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                variants={fadeInUp}
-                whileHover={{ scale: 1.2, rotate: -5 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="Email"
-              >
+              </a>
+              <a href="mailto:mohammed.ezzatt00@gmail.com" className="text-muted-foreground hover:text-primary transition-colors" aria-label="Email">
                 <Mail className="h-5 w-5" />
-              </motion.a>
-              <motion.a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                variants={fadeInUp}
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="WhatsApp"
-              >
+              </a>
+              <a href={waLink} target="_blank" rel="noopener noreferrer" className="text-muted-foreground hover:text-primary transition-colors" aria-label="WhatsApp">
                 <FaWhatsapp className="h-5 w-5" />
-              </motion.a>
-            </motion.div>
+              </a>
+            </div>
             <div className="mt-8 pt-8 border-t border-border">
-              <p className="text-sm text-muted-foreground">© 2025 Mohamed Ezzat Portfolio. All rights reserved.</p>
+              <p className="text-sm text-muted-foreground">© 2026 Mohamed Ezzat Portfolio. All rights reserved.</p>
             </div>
           </div>
         </div>
       </motion.footer>
 
-      {/* Toasts root */}
       <Toaster />
     </div>
   )
