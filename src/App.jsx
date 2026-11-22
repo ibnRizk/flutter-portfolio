@@ -144,6 +144,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.khedma",
       appStore: "https://apps.apple.com/app/id6758918758",
       image: khedmaImage,
+      imageFit: 'logo',
       isFeatured: true
     },
     {
@@ -154,6 +155,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.mps_platform.salahsamy",
       appStore: "https://apps.apple.com/app/herr-salah-samy/id6759536887",
       image: herrSalahImage,
+      imageFit: 'logo',
       isFeatured: true
     },
     {
@@ -164,6 +166,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.dealin",
       appStore: "https://apps.apple.com/app/id6760565226",
       image: dealinImage,
+      imageFit: 'logo',
       isFeatured: true
     },
     {
@@ -174,6 +177,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.tech.sulalat_allohom",
       appStore: "https://apps.apple.com/app/id6756939160",
       image: sulalatImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -184,6 +188,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.tech.sulalat_captain",
       appStore: "https://apps.apple.com/app/id6764789125",
       image: sulalatCaptainImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -194,6 +199,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.noqta",
       appStore: "https://apps.apple.com/ae/app/noqta-%D9%86%D9%82%D8%B7%D8%A9/id6772608834",
       image: noqtaImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -204,6 +210,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.youtopacademy",
       appStore: "https://apps.apple.com/app/youtop-academy/id6786475547",
       image: youtopImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -214,6 +221,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.alhakim",
       appStore: "https://apps.apple.com/app/id6804850664",
       image: alhakimImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -224,6 +232,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.mrabdelrahman",
       appStore: null,
       image: mrAbdelrahmanImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -234,6 +243,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharaftech.mps_plus",
       appStore: "https://apps.apple.com/app/mps/id6755615284",
       image: mpsPlusImage,
+      imageFit: 'logo',
       isFeatured: true
     },
     {
@@ -244,6 +254,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.sharafTech.dosy",
       appStore: "https://apps.apple.com/us/app/dosy/id6752204159",
       image: dosyImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -254,6 +265,7 @@ function App() {
       googlePlay: "https://play.google.com/store/apps/details?id=com.softforte.apm",
       appStore: "https://apps.apple.com/app/apm-animal-production-market/id6760126654",
       image: apmImage,
+      imageFit: 'logo',
       isFeatured: false
     },
     {
@@ -635,12 +647,22 @@ function App() {
                       <Badge className="bg-primary text-primary-foreground">Featured Case Study</Badge>
                     </div>
                   )}
-                  <div className="relative overflow-hidden aspect-video bg-muted">
+                  <div
+                    className={`relative overflow-hidden flex items-center justify-center ${
+                      project.imageFit === 'logo'
+                        ? 'aspect-[4/3] bg-white dark:bg-zinc-950'
+                        : 'aspect-video bg-muted'
+                    }`}
+                  >
                     {project.image ? (
                       <img
                         src={project.image}
                         alt={project.title}
-                        className="object-contain w-full h-full p-2 transition-transform duration-500 group-hover:scale-105"
+                        className={
+                          project.imageFit === 'logo'
+                            ? 'max-h-[78%] max-w-[78%] w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105'
+                            : 'absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'
+                        }
                       />
                     ) : (
                       <div className="w-full h-full bg-muted flex items-center justify-center flex-col p-4 text-center">
