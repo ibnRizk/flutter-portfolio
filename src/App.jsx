@@ -4,9 +4,10 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { Toaster } from "@/components/ui/sonner";
 import { useToast } from "@/hooks/use-toast";
 import emailjs from '@emailjs/browser';
-import { motion } from 'framer-motion';
+import ProjectCard from '@/components/ProjectCard.jsx';
+import { AnimatePresence, MotionConfig, animate, motion, useInView, useScroll, useSpring } from 'framer-motion';
 import {
-  Apple,
+  ChevronDown,
   Code,
   Database,
   ExternalLink,
@@ -16,12 +17,11 @@ import {
   Menu,
   Moon,
   Phone,
-  Play,
   Smartphone,
   Sun,
   X
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { FaWhatsapp } from "react-icons/fa";
 import './App.css';
 
@@ -50,9 +50,52 @@ import sulalatCaptainImage from './assets/sulalat_captain.jpg';
 import wathbahImage from './assets/wathba.svg';
 import youtopImage from './assets/youtop.jpg';
 
+const SECTIONS = ['home', 'about', 'projects', 'skills', 'contact']
+
+function CountUp({ to, suffix = '' }) {
+  const ref = useRef(null)
+  const inView = useInView(ref, { once: true })
+  const [value, setValue] = useState(0)
+  useEffect(() => {
+    if (!inView) return
+    const controls = animate(0, to, { duration: 1.6, ease: [0.22, 1, 0.36, 1], onUpdate: v => setValue(Math.round(v)) })
+    return () => controls.stop()
+  }, [inView, to])
+  return <span ref={ref}>{value}{suffix}</span>
+}
+
+function SectionHeading({ eyebrow, title, subtitle }) {
+  return (
+    <motion.div
+      className="text-center mb-16"
+      initial={{ opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-80px' }}
+      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+    >
+      <span className="eyebrow mb-5">{eyebrow}</span>
+      <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">{title}</h2>
+      {subtitle && <p className="text-lg md:text-xl text-muted-foreground max-w-3xl mx-auto">{subtitle}</p>}
+    </motion.div>
+  )
+}
+
 function App() {
   const [darkMode, setDarkMode] = useState(true)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [activeSection, setActiveSection] = useState('home')
+  const [filter, setFilter] = useState('all')
+  const { scrollYProgress } = useScroll()
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 30, restDelta: 0.001 })
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => entries.forEach(e => e.isIntersecting && setActiveSection(e.target.id)),
+      { rootMargin: '-45% 0px -50% 0px' }
+    )
+    SECTIONS.forEach(id => { const el = document.getElementById(id); if (el) observer.observe(el) })
+    return () => observer.disconnect()
+  }, [])
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -328,26 +371,26 @@ function App() {
       image: maghsoolImage,
       isFeatured: false
     },
-    {
-      title: "Wajed: Multi-Vendor Marketplace",
-      description: "**Architectural Challenge:** Orchestrating a 4-app supply chain. **Strategy:** Established a shared UI design system and unified state management using BLoC. **Impact:** Reduced front-end development time for internal tools by 30%.",
-      technologies: ["Shared Design System", "Unified BLoC Store", "Supply Chain Logic"],
-      status: "In Development",
-      googlePlay: null,
-      appStore: null,
-      image: null,
-      isFeatured: false
-    },
-    {
-      title: "TSH E-Commerce App",
-      description: "E-commerce app with categories, browsing, cart, payments, order tracking, and complete shopping cycle.",
-      technologies: ["Flutter", "E-commerce", "Payment integration", "Order tracking"],
-      status: "In Development",
-      googlePlay: null,
-      appStore: null,
-      image: null,
-      isFeatured: false
-    }
+    // {
+    //   title: "Wajed: Multi-Vendor Marketplace",
+    //   description: "**Architectural Challenge:** Orchestrating a 4-app supply chain. **Strategy:** Established a shared UI design system and unified state management using BLoC. **Impact:** Reduced front-end development time for internal tools by 30%.",
+    //   technologies: ["Shared Design System", "Unified BLoC Store", "Supply Chain Logic"],
+    //   status: "In Development",
+    //   googlePlay: null,
+    //   appStore: null,
+    //   image: null,
+    //   isFeatured: false
+    // },
+    // {
+    //   title: "TSH E-Commerce App",
+    //   description: "E-commerce app with categories, browsing, cart, payments, order tracking, and complete shopping cycle.",
+    //   technologies: ["Flutter", "E-commerce", "Payment integration", "Order tracking"],
+    //   status: "In Development",
+    //   googlePlay: null,
+    //   appStore: null,
+    //   image: null,
+    //   isFeatured: false
+    // }
   ]
 
   const fadeInUp = { initial: { opacity: 0, y: 24 }, animate: { opacity: 1, y: 0 }, transition: { duration: 0.55 } }
@@ -423,156 +466,206 @@ function App() {
   const waText = encodeURIComponent('Hi Mohamed! I came from your portfolio.')
   const waLink = `https://wa.me/${waNumber}?text=${waText}`
 
+  const ease = [0.22, 1, 0.36, 1]
+  const heroItem = {
+    initial: { opacity: 0, y: 28, filter: 'blur(8px)' },
+    animate: { opacity: 1, y: 0, filter: 'blur(0px)', transition: { duration: 0.9, ease } }
+  }
+  const featuredCount = projects.filter(p => p.isFeatured).length
+  const visibleProjects = filter === 'featured' ? projects.filter(p => p.isFeatured) : projects
+  const marqueeLogos = projects.filter(p => p.image)
+
   return (
+    <MotionConfig reducedMotion="user">
     <div className="min-h-screen bg-background text-foreground">
+      <motion.div className="fixed top-0 left-0 right-0 h-[3px] z-[60] origin-left bg-gradient-to-r from-primary via-sky-400 to-indigo-400" style={{ scaleX: progress }} />
+
       <motion.nav
         initial={{ y: -100 }}
         animate={{ y: 0 }}
-        transition={{ duration: 0.6 }}
-        className="fixed top-0 w-full bg-background/80 backdrop-blur-md border-b border-border z-50"
+        transition={{ duration: 0.8, ease }}
+        className="fixed top-0 w-full bg-background/70 backdrop-blur-xl border-b border-border/60 z-50"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
-            <motion.div className="flex-shrink-0" whileHover={{ scale: 1.05 }}>
-              <h1 className="text-xl font-bold text-primary">Mohamed Ezzat</h1>
-            </motion.div>
+            <motion.button onClick={() => scrollToSection('home')} className="flex items-center gap-2" whileHover={{ scale: 1.03 }}>
+              <span className="grid size-8 place-items-center rounded-lg bg-primary text-primary-foreground text-sm font-bold shadow-lg shadow-primary/30">ME</span>
+              <span className="text-lg font-bold">Mohamed Ezzat</span>
+            </motion.button>
 
-            <div className="hidden md:block">
-              <div className="ml-10 flex items-baseline space-x-4">
-                {['home', 'about', 'projects', 'skills', 'contact'].map((section, index) => (
-                  <motion.button
-                    key={section}
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ delay: index * 0.1 }}
-                    onClick={() => scrollToSection(section)}
-                    className="hover:text-primary transition-colors capitalize"
-                    whileHover={{ scale: 1.1 }}
-                    whileTap={{ scale: 0.95 }}
-                  >
-                    {section}
-                  </motion.button>
-                ))}
-              </div>
+            <div className="hidden md:flex items-center gap-1 rounded-full border border-border/60 bg-card/50 p-1">
+              {SECTIONS.map((section) => (
+                <button
+                  key={section}
+                  onClick={() => scrollToSection(section)}
+                  className={`relative rounded-full px-4 py-1.5 text-sm font-medium capitalize transition-colors ${activeSection === section ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  {activeSection === section && (
+                    <motion.span layoutId="nav-pill" className="absolute inset-0 rounded-full bg-primary" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
+                  )}
+                  <span className="relative">{section}</span>
+                </button>
+              ))}
             </div>
 
-            <div className="flex items-center space-x-4">
-              <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.3 }}>
-                <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="rounded-full">
+            <div className="flex items-center space-x-2">
+              <motion.div whileHover={{ rotate: 180 }} transition={{ duration: 0.4 }}>
+                <Button variant="ghost" size="icon" onClick={toggleDarkMode} className="rounded-full" aria-label="Toggle theme">
                   {darkMode ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
                 </Button>
               </motion.div>
 
               <div className="md:hidden">
-                <motion.div whileTap={{ scale: 0.95 }}>
-                  <Button variant="ghost" size="icon" onClick={toggleMobileMenu} className="rounded-full">
-                    {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-                  </Button>
-                </motion.div>
+                <Button variant="ghost" size="icon" onClick={toggleMobileMenu} className="rounded-full" aria-label="Menu">
+                  {mobileMenuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </Button>
               </div>
             </div>
           </div>
         </div>
 
-        {mobileMenuOpen && (
-          <motion.div
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: 'auto' }}
-            className="md:hidden"
-          >
-            <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background border-b border-border">
-              {['home', 'about', 'projects', 'skills', 'contact'].map((section, index) => (
-                <motion.button
-                  key={section}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.1 }}
-                  onClick={() => scrollToSection(section)}
-                  className="block px-3 py-2 text-base font-medium hover:text-primary transition-colors capitalize w-full text-left"
-                >
-                  {section}
-                </motion.button>
-              ))}
-            </div>
-          </motion.div>
-        )}
+        <AnimatePresence>
+          {mobileMenuOpen && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: 'auto' }}
+              exit={{ opacity: 0, height: 0 }}
+              transition={{ duration: 0.35, ease }}
+              className="md:hidden overflow-hidden"
+            >
+              <div className="px-2 pt-2 pb-3 space-y-1 sm:px-3 bg-background border-b border-border">
+                {SECTIONS.map((section, index) => (
+                  <motion.button
+                    key={section}
+                    initial={{ opacity: 0, x: -20 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{ delay: index * 0.06 }}
+                    onClick={() => scrollToSection(section)}
+                    className={`block px-3 py-2 rounded-lg text-base font-medium capitalize w-full text-left transition-colors ${activeSection === section ? 'bg-primary/10 text-primary' : 'hover:text-primary'}`}
+                  >
+                    {section}
+                  </motion.button>
+                ))}
+              </div>
+            </motion.div>
+          )}
+        </AnimatePresence>
       </motion.nav>
 
-      <section id="home" className="pt-16 min-h-screen flex items-center justify-center hero-background scroll-mt-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <motion.div className="space-y-8" initial="initial" animate="animate" variants={staggerContainer}>
-            <motion.div className="space-y-4" variants={fadeInUp}>
-              <motion.h1 className="text-4xl md:text-6xl font-bold tracking-tight">
-                Mohamed Ezzat
-              </motion.h1>
-              <motion.h4 className="text-2xl md:text-3xl font-bold text-primary mb-2">
-                Flutter Developer
-              </motion.h4>
-              <motion.h5 className="text-lg md:text-xl font-medium text-muted-foreground mb-4">
-                Clean Architecture | Bloc/Cubit | Firebase & REST APIs
-              </motion.h5>
-              <motion.p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto" variants={fadeInUp}>
-                Experienced Flutter Developer skilled in building high-performance cross-platform apps using Dart, Clean Architecture, and Bloc/Cubit. Proficient with Firebase services, RESTful APIs, and responsive UI/UX.
-              </motion.p>
+      <section id="home" className="relative pt-16 min-h-screen flex flex-col justify-center hero-background scroll-mt-16 overflow-hidden">
+        <div className="aurora" aria-hidden><span /><span /><span /></div>
+
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-16">
+          <motion.div className="space-y-8" initial="initial" animate="animate" variants={{ animate: { transition: { staggerChildren: 0.12, delayChildren: 0.3 } } }}>
+            <motion.div variants={heroItem}>
+              <span className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-sm font-medium text-emerald-500">
+                <span className="relative flex size-2">
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                  <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
+                </span>
+                Available for new projects
+              </span>
             </motion.div>
 
-            <motion.div className="flex flex-wrap justify-center gap-4" variants={fadeInUp}>
-              <Button size="lg" className="rounded-full px-8 shadow-lg hover:shadow-xl transition-all" onClick={() => scrollToSection('projects')}>
+            <motion.h1 variants={heroItem} className="text-5xl md:text-7xl lg:text-8xl font-extrabold tracking-tight text-gradient pb-2">
+              Mohamed Ezzat
+            </motion.h1>
+
+            <motion.div variants={heroItem} className="space-y-3">
+              <p className="text-2xl md:text-3xl font-bold text-primary">Flutter Developer</p>
+              <p className="text-base md:text-lg font-medium text-muted-foreground">
+                Clean Architecture <span className="text-primary/60 mx-2">•</span> Bloc/Cubit <span className="text-primary/60 mx-2">•</span> Firebase & REST APIs
+              </p>
+            </motion.div>
+
+            <motion.p variants={heroItem} className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
+              I build high-performance, cross-platform apps with Dart and Flutter — shipped to the App Store and Google Play for clients in logistics, education, healthcare and commerce.
+            </motion.p>
+
+            <motion.div className="flex flex-wrap justify-center gap-4" variants={heroItem}>
+              <Button size="lg" className="rounded-full px-8 btn-hover shadow-lg shadow-primary/25" onClick={() => scrollToSection('projects')}>
                 View Projects
               </Button>
-              <Button size="lg" variant="outline" className="rounded-full px-8 backdrop-blur-sm" onClick={() => scrollToSection('contact')}>
+              <Button size="lg" variant="outline" className="rounded-full px-8 backdrop-blur-sm bg-background/40" onClick={() => scrollToSection('contact')}>
                 Get In Touch
               </Button>
-              <Button size="lg" variant="secondary" className="rounded-full px-8 backdrop-blur-sm border-primary/20" asChild>
+              <Button size="lg" variant="secondary" className="rounded-full px-8 backdrop-blur-sm" asChild>
                 <a href={resumePdf} download="Mohamed Ezzat CV.pdf">Download CV</a>
               </Button>
             </motion.div>
 
-            <motion.div className="flex justify-center space-x-6 pt-8" variants={fadeInUp}>
-              <motion.a
-                href="https://www.linkedin.com/in/mohamed-e-6a99a0224/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.2, rotate: 5 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-6 w-6" />
-              </motion.a>
-              <motion.a
-                href="mailto:mohammed.ezzatt00@gmail.com"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.2, rotate: -5 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="Email"
-              >
-                <Mail className="h-6 w-6" />
-              </motion.a>
-              <motion.a
-                href={waLink}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                whileHover={{ scale: 1.2 }}
-                whileTap={{ scale: 0.9 }}
-                aria-label="WhatsApp"
-              >
-                <FaWhatsapp className="h-5 w-5" />
-              </motion.a>
+            <motion.div variants={heroItem} className="grid grid-cols-3 max-w-xl mx-auto pt-4 divide-x divide-border/60">
+              {[
+                { to: 20, suffix: '+', label: 'Published apps' },
+                { to: 10, suffix: 'k+', label: 'Users on one app' },
+                { to: 2, suffix: '', label: 'Stores: iOS & Android' }
+              ].map(s => (
+                <div key={s.label} className="px-2">
+                  <div className="text-3xl md:text-4xl font-bold"><CountUp to={s.to} suffix={s.suffix} /></div>
+                  <div className="text-xs md:text-sm text-muted-foreground mt-1">{s.label}</div>
+                </div>
+              ))}
+            </motion.div>
+
+            <motion.div className="flex justify-center gap-3" variants={heroItem}>
+              {[
+                { href: 'https://www.linkedin.com/in/mohamed-e-6a99a0224/', label: 'LinkedIn', icon: <Linkedin className="h-5 w-5" />, external: true },
+                { href: 'mailto:mohammed.ezzatt00@gmail.com', label: 'Email', icon: <Mail className="h-5 w-5" /> },
+                { href: waLink, label: 'WhatsApp', icon: <FaWhatsapp className="h-5 w-5" />, external: true }
+              ].map(s => (
+                <motion.a
+                  key={s.label}
+                  href={s.href}
+                  {...(s.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  aria-label={s.label}
+                  className="grid size-11 place-items-center rounded-full border border-border/60 bg-card/50 text-muted-foreground backdrop-blur hover:text-primary hover:border-primary/50 transition-colors"
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.92 }}
+                >
+                  {s.icon}
+                </motion.a>
+              ))}
             </motion.div>
           </motion.div>
         </div>
+
+        <motion.div
+          className="mt-16 pb-10"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 1.4, duration: 1 }}
+        >
+          <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-muted-foreground mb-5">Apps I've shipped</p>
+          <div className="marquee overflow-hidden">
+            <div className="marquee-track gap-4">
+              {[...marqueeLogos, ...marqueeLogos].map((p, i) => (
+                <button
+                  key={i}
+                  onClick={() => scrollToSection('projects')}
+                  title={p.title}
+                  className="relative h-16 w-24 shrink-0 overflow-hidden rounded-xl border border-border/60 bg-card shadow-sm grayscale-[40%] opacity-80 transition-all duration-300 hover:grayscale-0 hover:opacity-100 hover:-translate-y-1"
+                >
+                  <img src={p.image} alt={p.title} loading="lazy" className="absolute inset-0 h-full w-full object-cover" />
+                </button>
+              ))}
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.button
+          onClick={() => scrollToSection('about')}
+          aria-label="Scroll down"
+          className="absolute bottom-3 left-1/2 -translate-x-1/2 text-muted-foreground hover:text-primary hidden md:block"
+          animate={{ y: [0, 6, 0] }}
+          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+        >
+          <ChevronDown className="h-5 w-5" />
+        </motion.button>
       </section>
 
-      <section id="about" className="py-20 bg-background scroll-mt-16">
+      <section id="about" className="py-24 bg-background scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">About Me</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Experienced Flutter Developer skilled in building high-performance cross-platform apps using Dart, Clean Architecture, and Bloc/Cubit.
-            </p>
-          </motion.div>
+          <SectionHeading eyebrow="Who I am" title="About Me" subtitle="Experienced Flutter Developer skilled in building high-performance cross-platform apps using Dart, Clean Architecture, and Bloc/Cubit." />
 
           <div className="grid md:grid-cols-2 gap-12 items-center">
             <motion.div className="space-y-6" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInLeft}>
@@ -622,109 +715,57 @@ function App() {
         </div>
       </section>
 
-      <section id="projects" className="py-20 bg-muted/30 scroll-mt-16">
+      <section id="projects" className="relative py-24 bg-muted/30 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Featured Projects</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              20+ delivered Flutter applications across logistics, education, healthcare, marketplaces, and consumer services.
-            </p>
-          </motion.div>
+          <SectionHeading
+            eyebrow="Portfolio"
+            title="Featured Projects"
+            subtitle="20+ delivered Flutter applications across logistics, education, healthcare, marketplaces, and consumer services."
+          />
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {projects.map((project, index) => (
-              <motion.div
-                key={project.title}
-                initial="initial"
-                whileInView="animate"
-                viewport={{ once: true }}
-                variants={fadeInUp}
-                transition={{ delay: index * 0.04 }}
-              >
-                <Card className={`h-full flex flex-col overflow-hidden card-hover group cursor-pointer border-border/50 py-0 gap-0 relative ${project.isFeatured ? 'ring-2 ring-primary/20 shadow-primary/5' : ''}`}>
-                  {project.isFeatured && (
-                    <div className="absolute top-2 right-2 z-10">
-                      <Badge className="bg-primary text-primary-foreground">Featured Case Study</Badge>
-                    </div>
+          <div className="flex justify-center mb-12">
+            <div className="inline-flex gap-1 rounded-full border border-border/60 bg-card/60 p-1 backdrop-blur">
+              {[
+                { id: 'all', label: 'All apps', count: projects.length },
+                { id: 'featured', label: 'Case studies', count: featuredCount }
+              ].map(f => (
+                <button
+                  key={f.id}
+                  onClick={() => setFilter(f.id)}
+                  className={`relative rounded-full px-5 py-2 text-sm font-medium transition-colors ${filter === f.id ? 'text-primary-foreground' : 'text-muted-foreground hover:text-foreground'}`}
+                >
+                  {filter === f.id && (
+                    <motion.span layoutId="filter-pill" className="absolute inset-0 rounded-full bg-primary shadow-lg shadow-primary/25" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />
                   )}
-                  <div
-                    className={`relative overflow-hidden flex items-center justify-center ${
-                      project.imageFit === 'logo'
-                        ? 'aspect-[4/3] bg-white dark:bg-zinc-950'
-                        : 'aspect-video bg-muted'
-                    }`}
-                  >
-                    {project.image ? (
-                      <img
-                        src={project.image}
-                        alt={project.title}
-                        className={
-                          project.imageFit === 'logo'
-                            ? 'max-h-[78%] max-w-[78%] w-auto h-auto object-contain transition-transform duration-500 group-hover:scale-105'
-                            : 'absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105'
-                        }
-                      />
-                    ) : (
-                      <div className="w-full h-full bg-muted flex items-center justify-center flex-col p-4 text-center">
-                        <Smartphone className="h-12 w-12 text-muted-foreground mb-2" />
-                        <span className="text-sm font-medium">Coming Soon</span>
-                      </div>
-                    )}
-                  </div>
-
-                  <CardHeader className="pt-5">
-                    <div className="flex justify-between items-start gap-3">
-                      <CardTitle className="text-xl group-hover:text-primary transition-colors">{project.title}</CardTitle>
-                      {project.status === 'In Development' && (
-                        <Badge variant="outline" className="text-amber-500 border-amber-500 shrink-0">
-                          Dev
-                        </Badge>
-                      )}
-                    </div>
-                    <CardDescription className="text-sm mt-2 leading-relaxed">
-                      {project.description.replace(/\*\*/g, '')}
-                    </CardDescription>
-                  </CardHeader>
-
-                  <CardContent className="flex-grow pb-2">
-                    <div className="flex flex-wrap gap-1.5 mt-auto">
-                      {project.technologies.map((tech) => (
-                        <Badge key={tech} variant="secondary" className="text-[10px] font-semibold bg-primary/5 text-primary border-primary/10">
-                          {tech}
-                        </Badge>
-                      ))}
-                    </div>
-                  </CardContent>
-
-                  <CardFooter className="pt-0 pb-5 flex flex-wrap gap-2">
-                    {project.googlePlay && (
-                      <Button variant="outline" size="sm" asChild className="h-8 px-3 text-xs">
-                        <a href={project.googlePlay} target="_blank" rel="noopener noreferrer">
-                          <Play className="mr-1.5 h-3.5 w-3.5" /> Google Play
-                        </a>
-                      </Button>
-                    )}
-                    {project.appStore && (
-                      <Button variant="outline" size="sm" asChild className="h-8 px-3 text-xs">
-                        <a href={project.appStore} target="_blank" rel="noopener noreferrer">
-                          <Apple className="mr-1.5 h-3.5 w-3.5" /> App Store
-                        </a>
-                      </Button>
-                    )}
-                  </CardFooter>
-                </Card>
-              </motion.div>
-            ))}
+                  <span className="relative">{f.label} <span className="opacity-70">({f.count})</span></span>
+                </button>
+              ))}
+            </div>
           </div>
+
+          <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <AnimatePresence mode="popLayout">
+              {visibleProjects.map((project, index) => (
+                <motion.div
+                  key={project.title}
+                  layout
+                  initial={{ opacity: 0, y: 40, scale: 0.97 }}
+                  whileInView={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95, transition: { duration: 0.25 } }}
+                  viewport={{ once: true, margin: '-60px' }}
+                  transition={{ duration: 0.7, ease, delay: (index % 3) * 0.08 }}
+                >
+                  <ProjectCard project={project} />
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </motion.div>
         </div>
       </section>
 
-      <section id="skills" className="py-20 bg-background scroll-mt-16">
+      <section id="skills" className="py-24 bg-background scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Skills & Technologies</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">Technologies and tools I use to bring ideas to life</p>
-          </motion.div>
+          <SectionHeading eyebrow="Toolbox" title="Skills & Technologies" subtitle="Technologies and tools I use to bring ideas to life" />
 
           <motion.div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8" variants={staggerContainer} initial="initial" whileInView="animate" viewport={{ once: true }}>
             {[
@@ -765,14 +806,9 @@ function App() {
         </div>
       </section>
 
-      <section id="contact" className="py-20 bg-muted/30 scroll-mt-16">
+      <section id="contact" className="py-24 bg-muted/30 scroll-mt-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div className="text-center mb-16" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInUp}>
-            <h2 className="text-3xl md:text-4xl font-bold mb-4">Get In Touch</h2>
-            <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              Ready to work together? I'd love to hear about your project and discuss how I can help bring your mobile app ideas to life.
-            </p>
-          </motion.div>
+          <SectionHeading eyebrow="Contact" title="Get In Touch" subtitle="Ready to work together? I'd love to hear about your project and discuss how I can help bring your mobile app ideas to life." />
 
           <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
             <motion.div className="space-y-8" initial="initial" whileInView="animate" viewport={{ once: true }} variants={fadeInLeft}>
@@ -915,6 +951,7 @@ function App() {
 
       <Toaster />
     </div>
+    </MotionConfig>
   )
 }
 
