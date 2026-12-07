@@ -4,6 +4,7 @@ import { Link, useParams } from 'react-router-dom'
 import { getProject, projects } from '@/data/projects'
 import { shotsOf, site, storeOf } from '@/lib/site'
 import { AppIcon, Reveal, SplitText, StoreButtons, ease } from '@/components/ui-bits'
+import { ScreenWall, ScrollStory, ShowcaseHero } from '@/components/Showcase'
 import NotFound from './NotFound'
 
 function HeroShots({ project }) {
@@ -141,13 +142,13 @@ export default function AppPage() {
               <Reveal delay={0.5}><p className="mt-8 max-w-lg text-lg leading-relaxed text-muted">{project.summary}</p></Reveal>
               <Reveal delay={0.6} className="mt-10"><StoreButtons project={project} size="lg" /></Reveal>
             </div>
-            <HeroShots project={project} />
+            {project.showcase ? <ShowcaseHero project={project} /> : <HeroShots project={project} />}
           </div>
         </div>
         <div className="mx-auto mt-16 max-w-7xl px-6">
           <div className={`grid grid-cols-2 gap-px border-y border-line bg-line ${meta.length === 4 ? 'md:grid-cols-4' : meta.length === 3 ? 'md:grid-cols-3' : ''}`}>
             {meta.map(([k, v, sub], i) => (
-              <Reveal key={k} delay={i * 0.05} className={`bg-ink py-7 ${i % 2 ? 'pl-6' : ''} ${i ? 'md:pl-8' : ''}`}>
+              <Reveal key={k} delay={i * 0.05} className={`bg-ink py-7 ${i % 2 ? 'pl-6' : ''} ${i ? 'md:pl-8' : ''} ${meta.length % 2 && i === meta.length - 1 ? 'col-span-2 md:col-span-1' : ''}`}>
                 <p className="font-mono text-xs uppercase tracking-[.14em] text-muted">{k}</p>
                 <p className="display mt-3 text-3xl md:text-4xl">{v}</p>
                 <p className="mt-1 text-sm text-dim">{sub}</p>
@@ -157,7 +158,7 @@ export default function AppPage() {
         </div>
       </section>
 
-      <Gallery project={project} />
+      {project.showcase ? <><ScrollStory project={project} /><ScreenWall project={project} /></> : <Gallery project={project} />}
       <Story project={project} />
 
       <section className="mx-auto max-w-7xl px-6 pb-24">

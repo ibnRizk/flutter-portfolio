@@ -6,6 +6,7 @@ import { featured, getProject, projects } from '@/data/projects'
 import { downloadsNum, shotsOf, site, storeOf } from '@/lib/site'
 import { AppIcon, ArrowLink, CountUp, Reveal, SplitText, ease } from '@/components/ui-bits'
 import { scrollToId } from '@/components/Layout'
+import photo from '@/assets/mohamed.webp'
 
 const totalDownloads = projects.reduce((n, p) => n + downloadsNum(storeOf(p.slug).downloads), 0)
 const topRating = Math.max(...projects.map(p => storeOf(p.slug).rating || 0))
@@ -75,9 +76,11 @@ function Hero() {
       <div className="absolute -top-40 right-[-10%] -z-10 size-[700px] rounded-full bg-volt/10 blur-[160px]" />
       <div className="mx-auto grid max-w-7xl items-center gap-10 px-6 lg:grid-cols-[1.15fr_1fr]">
         <div>
-          <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="eyebrow">
-            Flutter developer · {site.location}
-          </motion.p>
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.8, ease }}
+            className="inline-flex items-center gap-3 rounded-full border border-line-2 bg-white/[.03] py-1.5 pl-1.5 pr-4 backdrop-blur">
+            <img src={photo} alt={site.name} className="size-9 rounded-full object-cover object-top" />
+            <span className="text-sm"><span className="font-medium">Hi, I&apos;m Mohamed</span><span className="text-muted"> · Flutter developer, {site.location}</span></span>
+          </motion.div>
           <h1 className="display mt-7 text-[clamp(3.2rem,8.2vw,7.6rem)]">
             <SplitText text="I build apps" delay={0.15} /><br />
             <SplitText text="people *actually*" delay={0.3} className="text-gradient" /><br />
@@ -299,14 +302,55 @@ const EXPERTISE = [
 ]
 const TOOLS = ['Flutter', 'Dart', 'Bloc', 'Cubit', 'Provider', 'RxDart', 'Clean Architecture', 'Dio', 'REST APIs', 'Firebase', 'FCM', 'Google Maps', 'Hive', 'SQLite', 'Payments', 'Deep Linking', 'CI/CD', 'Git', 'Figma', 'Play Console', 'App Store Connect']
 
+function Portrait() {
+  const ref = useRef(null)
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], ['-8%', '8%'])
+  const rx = useMotionValue(0), ry = useMotionValue(0)
+  const srx = useSpring(rx, { stiffness: 120, damping: 15 }), sry = useSpring(ry, { stiffness: 120, damping: 15 })
+  const move = (e) => {
+    const r = e.currentTarget.getBoundingClientRect()
+    ry.set(((e.clientX - r.left) / r.width - 0.5) * 12); rx.set(-((e.clientY - r.top) / r.height - 0.5) * 12)
+  }
+  return (
+    <motion.div ref={ref} onPointerMove={move} onPointerLeave={() => { rx.set(0); ry.set(0) }}
+      initial={{ opacity: 0, y: 60, clipPath: 'inset(30% 10% 30% 10% round 2rem)' }}
+      whileInView={{ opacity: 1, y: 0, clipPath: 'inset(0% 0% 0% 0% round 2rem)' }}
+      viewport={{ once: true, margin: '-80px' }} transition={{ duration: 1.3, ease }}
+      style={{ rotateX: srx, rotateY: sry, transformPerspective: 1000 }}
+      className="group relative mx-auto aspect-[4/5] w-full max-w-md overflow-hidden rounded-[2rem] border border-line-2">
+      <motion.img src={photo} alt={site.name} style={{ y, scale: 1.18 }} className="absolute inset-0 size-full object-cover object-top grayscale-[35%] transition duration-700 group-hover:grayscale-0" />
+      <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/10 to-transparent" />
+      <div className="absolute inset-x-0 bottom-0 flex items-end justify-between p-6">
+        <div>
+          <p className="text-2xl font-semibold tracking-tight">{site.name}</p>
+          <p className="text-sm text-muted">{site.role} · {site.location}</p>
+        </div>
+        <span className="flex items-center gap-2 rounded-full bg-volt px-3 py-1.5 text-xs font-medium text-ink">
+          <span className="size-1.5 animate-pulse rounded-full bg-ink" />Available
+        </span>
+      </div>
+    </motion.div>
+  )
+}
+
 function About() {
   return (
     <section id="about" className="border-t border-line">
       <div className="mx-auto max-w-7xl px-6 py-32">
-        <Reveal><p className="eyebrow">About</p></Reveal>
-        <Reveal as="h2" className="display mt-8 max-w-5xl text-4xl leading-[1.02] md:text-6xl">
-          I&apos;m Mohamed, a Flutter developer who turns product ideas into <span className="serif text-volt">store-ready</span> apps for iOS and Android — and keeps them fast after launch.
-        </Reveal>
+        <div className="grid items-end gap-12 lg:grid-cols-[0.8fr_1.4fr]">
+          <Portrait />
+          <div>
+            <Reveal><p className="eyebrow">About</p></Reveal>
+            <Reveal as="h2" className="display mt-8 text-4xl leading-[1.02] md:text-6xl">
+              I&apos;m Mohamed, a Flutter developer who turns product ideas into <span className="serif text-volt">store-ready</span> apps for iOS and Android — and keeps them fast after launch.
+            </Reveal>
+            <Reveal delay={0.1} className="mt-10 flex flex-wrap gap-3">
+              <a href={site.cv} target="_blank" rel="noreferrer" className="btn btn-volt">Download CV</a>
+              <a href={site.linkedin} target="_blank" rel="noreferrer" className="btn btn-ghost">LinkedIn</a>
+            </Reveal>
+          </div>
+        </div>
 
         <div className="mt-20 grid gap-4 lg:grid-cols-[1.3fr_1fr]">
           <div className="panel rounded-[2rem] p-3">

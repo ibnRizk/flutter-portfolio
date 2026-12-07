@@ -6,37 +6,32 @@
   "icon": "icon.webp",
   "shots": [
    {
-    "src": "shot-1.webp",
-    "w": 553,
-    "h": 1200
+    "src": "screen-1.webp",
+    "w": 720,
+    "h": 1475
    },
    {
-    "src": "shot-2.webp",
-    "w": 553,
-    "h": 1200
+    "src": "screen-2.webp",
+    "w": 720,
+    "h": 1475
    },
    {
-    "src": "shot-3.webp",
-    "w": 553,
-    "h": 1200
+    "src": "screen-3.webp",
+    "w": 720,
+    "h": 1475
    },
    {
-    "src": "shot-4.webp",
-    "w": 553,
-    "h": 1200
+    "src": "screen-4.webp",
+    "w": 720,
+    "h": 1475
    },
    {
-    "src": "shot-5.webp",
-    "w": 553,
-    "h": 1200
-   },
-   {
-    "src": "shot-6.webp",
-    "w": 553,
-    "h": 1200
+    "src": "screen-5.webp",
+    "w": 720,
+    "h": 1475
    }
   ],
-  "source": "play"
+  "source": "owner"
  },
  "lend-hands-expert": {
   "rating": null,
@@ -166,27 +161,27 @@
   "icon": "icon.webp",
   "shots": [
    {
-    "src": "shot-1.webp",
-    "w": 560,
-    "h": 1120
+    "src": "screen-1.webp",
+    "w": 720,
+    "h": 1371
    },
    {
-    "src": "shot-2.webp",
-    "w": 560,
-    "h": 1120
+    "src": "screen-2.webp",
+    "w": 720,
+    "h": 1371
    },
    {
-    "src": "shot-3.webp",
-    "w": 560,
-    "h": 1120
+    "src": "screen-3.webp",
+    "w": 720,
+    "h": 1371
    },
    {
-    "src": "shot-4.webp",
-    "w": 560,
-    "h": 1120
+    "src": "screen-4.webp",
+    "w": 720,
+    "h": 1371
    }
   ],
-  "source": "play"
+  "source": "owner"
  },
  "herr-salah-samy": {
   "rating": null,
