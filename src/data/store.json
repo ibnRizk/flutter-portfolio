@@ -1,0 +1,733 @@
+{
+ "lend-hands": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "100+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-6.webp",
+    "w": 553,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "lend-hands-expert": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "50+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 540,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "masakeb": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "1K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 540,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "masakeb-captain": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "100+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 540,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "a3tn": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": null,
+  "icon": "icon.svg",
+  "shots": [
+   {
+    "src": "a3tn-screenshot-1.webp",
+    "w": 133,
+    "h": 296
+   },
+   {
+    "src": "a3tn-screenshot-2.webp",
+    "w": 137,
+    "h": 296
+   }
+  ],
+  "source": "local"
+ },
+ "khedma": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "10+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 560,
+    "h": 1120
+   }
+  ],
+  "source": "play"
+ },
+ "herr-salah-samy": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "1K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 539,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "deal-in": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "100+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 540,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "sulalat": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "10+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 554,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "sulalat-captain": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "1+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 560,
+    "h": 996
+   }
+  ],
+  "source": "play"
+ },
+ "noqta": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "100+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 540,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "youtop-academy": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "100+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-6.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-7.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-8.webp",
+    "w": 560,
+    "h": 996
+   }
+  ],
+  "source": "play"
+ },
+ "alhakim": {
+  "rating": 4.5,
+  "ratingCount": 6,
+  "downloads": "5K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 554,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 554,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "mr-abdelrahman": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "1K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 540,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 540,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "mps-plus": {
+  "rating": 4.6,
+  "ratingCount": 7,
+  "downloads": "50K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 553,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 553,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "dosy": {
+  "rating": 4.8,
+  "ratingCount": 66,
+  "downloads": "10K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 560,
+    "h": 1179
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 555,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 560,
+    "h": 992
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 538,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 560,
+    "h": 1156
+   },
+   {
+    "src": "shot-6.webp",
+    "w": 560,
+    "h": 1106
+   }
+  ],
+  "source": "play"
+ },
+ "apm": {
+  "rating": 5,
+  "ratingCount": 1,
+  "downloads": "1K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-6.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-7.webp",
+    "w": 560,
+    "h": 1120
+   },
+   {
+    "src": "shot-8.webp",
+    "w": 560,
+    "h": 1120
+   }
+  ],
+  "source": "play"
+ },
+ "royat-wattan": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": null,
+  "icon": "icon.svg",
+  "shots": [],
+  "source": "local"
+ },
+ "fany-plus": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": "50+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 539,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "al-kitab": {
+  "rating": 4.9,
+  "ratingCount": 12,
+  "downloads": "10K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-6.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-7.webp",
+    "w": 560,
+    "h": 996
+   },
+   {
+    "src": "shot-8.webp",
+    "w": 560,
+    "h": 996
+   }
+  ],
+  "source": "play"
+ },
+ "wathba": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": null,
+  "icon": "icon.svg",
+  "shots": [
+   {
+    "src": "wathbah-screenshot-1.webp",
+    "w": 137,
+    "h": 296
+   },
+   {
+    "src": "wathbah-screenshot-2.webp",
+    "w": 137,
+    "h": 296
+   }
+  ],
+  "source": "local"
+ },
+ "sajil": {
+  "rating": 5,
+  "ratingCount": 2,
+  "downloads": "10K+",
+  "icon": "icon.webp",
+  "shots": [
+   {
+    "src": "shot-1.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-2.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-3.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-4.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-5.webp",
+    "w": 539,
+    "h": 1200
+   },
+   {
+    "src": "shot-6.webp",
+    "w": 539,
+    "h": 1200
+   }
+  ],
+  "source": "play"
+ },
+ "maghsool": {
+  "rating": null,
+  "ratingCount": null,
+  "downloads": null,
+  "icon": "icon.svg",
+  "shots": [
+   {
+    "src": "maghsool-screenshot-1.webp",
+    "w": 137,
+    "h": 296
+   }
+  ],
+  "source": "local"
+ }
+}

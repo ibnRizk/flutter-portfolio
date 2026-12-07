@@ -10,22 +10,20 @@ A one-page CV and portfolio site showing 20+ published Flutter apps, with a down
 
 ## Features
 
-- **Sections:** Home, About, Projects, Skills, Contact, with smooth-scroll navigation and a mobile menu
-- **Project cards** with Google Play / App Store links, featured highlighting, and status badges
-- **Dark / light mode** toggle (dark by default)
-- **Contact form** that sends email through [EmailJS](https://www.emailjs.com/), plus WhatsApp, email, phone and LinkedIn links
-- **Downloadable CV** (`src/assets/mohamed-ezzat-cv.pdf`)
-- Animations with Framer Motion; UI components from [shadcn/ui](https://ui.shadcn.com/) (Radix + Tailwind)
+- **Home:** animated hero with a rotating fan of real app screens, store stats (installs, ratings), an app marquee, stacked case-study cards, a filterable index of every app, an about/toolbox bento and a contact section
+- **A landing page for every app** at `/work/<slug>`: hero, App Store / Google Play buttons, install and rating stats, a screenshot gallery, case study or highlights, tech stack, related apps, a call to action and a link to the next app
+- **Real store assets:** icons and screenshots pulled from Google Play (`public/apps/<slug>/`)
+- **Contact form** through [EmailJS](https://www.emailjs.com/), plus WhatsApp, email, phone and LinkedIn
+- Smooth scrolling (Lenis), Framer Motion animations, respects reduced-motion
 - Automatic deployment to GitHub Pages on every push to `main`
 
 ## Tech stack
 
 | Area       | Tools                                   |
 | ---------- | --------------------------------------- |
-| Framework  | React 19, Vite 6                        |
-| Styling    | Tailwind CSS 4, shadcn/ui (new-york), `tw-animate-css` |
-| Animation  | Framer Motion                           |
-| Icons      | lucide-react, react-icons               |
+| Framework  | React 19, Vite 6, React Router 7        |
+| Styling    | Tailwind CSS 4, fonts: Geist, Geist Mono, Instrument Serif |
+| Animation  | Framer Motion, Lenis                    |
 | Email      | @emailjs/browser                        |
 | Hosting    | GitHub Pages via GitHub Actions         |
 
@@ -51,66 +49,50 @@ Open the URL Vite prints, e.g. `http://localhost:5173/flutter-portfolio/` (the `
 | `npm run preview` | Serve the built `dist/` locally      |
 | `npm run lint`    | Run ESLint                           |
 
-> Both `package-lock.json` and `pnpm-lock.yaml` are committed. CI uses **npm** (`npm ci`), so keep `package-lock.json` up to date when changing dependencies.
+> CI uses **npm** (`npm ci`), so keep `package-lock.json` up to date when changing dependencies.
 
 ## Project structure
 
 ```
-├── index.html              # HTML shell, meta tags, Google Font (Outfit)
-├── vite.config.js          # React + Tailwind plugins, "@" alias, base path
-├── components.json         # shadcn/ui config
-├── public/                 # Favicons (served as-is)
+├── index.html                  # HTML shell, meta tags, Google Fonts
+├── public/apps/<slug>/         # App icons and screenshots (served as-is)
+├── scripts/
+│   ├── fetch-store.mjs         # Downloads icons, screenshots and stats from the stores
+│   └── optimize-store.py       # Shrinks the downloaded images, records their sizes
 ├── src/
-│   ├── main.jsx            # Entry point + error boundary
-│   ├── App.jsx             # The whole page: data, sections, contact logic
-│   ├── App.css / index.css # Theme variables and custom styles
-│   ├── assets/             # Project images, screenshots, CV PDF
-│   ├── components/ui/      # shadcn/ui components
-│   ├── hooks/              # use-toast, use-mobile
-│   └── lib/utils.js        # cn() class-name helper
+│   ├── main.jsx                # Router: "/" and "/work/:slug"
+│   ├── index.css               # Theme tokens and custom styles
+│   ├── data/projects.js        # Every app: name, tagline, copy, features, stack, store links, accent colour
+│   ├── data/store.json         # Generated: icon, screenshots, installs, rating per app
+│   ├── lib/site.js             # Contact details, CV, asset helpers
+│   ├── components/             # Layout (nav, footer, smooth scroll) and shared UI bits
+│   └── pages/                  # Home, AppPage (per-app landing page), NotFound
 └── .github/workflows/deploy.yml
 ```
 
 ## Customizing content
 
-Almost everything lives in [`src/App.jsx`](src/App.jsx).
+### Add or edit an app
 
-### Add or edit a project
-
-1. Put the image in `src/assets/` and import it at the top of `App.jsx`:
-   ```js
-   import myAppImage from './assets/my-app.jpg';
+1. Add an entry to `projects` in [`src/data/projects.js`](src/data/projects.js) with a unique `slug`, copy, `features`, `stack`, store links and an `accent` colour. Add `problem` / `solution` / `impact` to turn its page into a case study.
+2. Pull its store assets:
+   ```bash
+   node scripts/fetch-store.mjs <slug>
+   python3 scripts/optimize-store.py
    ```
-2. Add an entry to the `projects` array:
-   ```js
-   {
-     title: "My App: Short Tagline",
-     description: "**Problem:** ... **Solution:** ... **Impact:** ...", // **Label:** is shown in bold
-     technologies: ["Flutter", "Bloc", "Firebase"],
-     status: "Published",            // optional badge
-     googlePlay: "https://play.google.com/store/apps/details?id=...",
-     appStore: "https://apps.apple.com/app/id...",
-     image: myAppImage,
-     imageFit: 'logo',               // optional: use for logos instead of full-bleed covers
-     isFeatured: true                // highlights the card
-   }
-   ```
+   Or drop `icon.webp` and screenshots into `public/apps/<slug>/` and list them in `src/data/store.json` yourself.
+3. To feature it in the big stacked cards on the home page, add the slug to `featured`.
 
 ### Other content
 
-| What                     | Where in `App.jsx`                                 |
-| ------------------------ | -------------------------------------------------- |
-| Skills                   | `strategicSkills` array                            |
-| WhatsApp number / text   | `waNumber`, `waText`                               |
-| Email, phone, LinkedIn   | Contact section and footer links                   |
-| CV file                  | `resumePdf` import (replace `src/assets/mohamed-ezzat-cv.pdf`) |
-| Page title / description | `index.html`                                       |
+| What                     | Where                                    |
+| ------------------------ | ---------------------------------------- |
+| Email, phone, LinkedIn, WhatsApp, CV | `src/lib/site.js`            |
+| Expertise and toolbox    | `EXPERTISE`, `TOOLS` in `src/pages/Home.jsx` |
+| EmailJS IDs              | `Contact` in `src/pages/Home.jsx`        |
+| Page title / description | `index.html`                             |
 
-### Contact form (EmailJS)
-
-The form calls `emailjs.send(serviceId, templateId, params, { publicKey })` in `App.jsx`. To use your own EmailJS account, replace the service ID, template ID and public key there. The template receives `name`, `email`, `phoneNumber`, `message`, `title`, `time` and `reply_to`.
-
-EmailJS public keys are meant to be used in the browser. To limit abuse, restrict allowed origins in your EmailJS dashboard.
+GitHub Pages has no server-side routing, so the build copies `index.html` to `404.html`; that is what makes `/work/<slug>` links work when opened directly.
 
 ## Deployment
 
